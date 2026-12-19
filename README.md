@@ -3,7 +3,7 @@
 # FrostDocs IT Infrastructure Documentation
 
 **IT infrastructure documentation by RhinoPCTec** - track, find and know everything about an IT environment.
-Self-hosted, single Docker container, no license fees. It makes no outside calls unless you turn on an integration or alerts.
+Self-hosted, single Docker container, no license fees. It makes no outside calls unless you turn on an integration, alerts or single sign-on.
 
 ## Quick start
 
