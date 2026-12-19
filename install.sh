@@ -6,8 +6,8 @@
 #
 # Optional settings:
 #   FROSTDOCS_DIR    install folder (default: ~/docker/frostdocs)
-#   FROSTDOCS_PORT   port to browse to (default: 8090)
-#   e.g.  curl -fsSL <url> | FROSTDOCS_PORT=8091 bash
+#   FROSTDOCS_PORT   port to browse to (default: 8890)
+#   e.g.  curl -fsSL <url> | FROSTDOCS_PORT=8891 bash
 set -euo pipefail
 
 REPO_URL="https://github.com/rhinopctec/FrostDocs-IT-Infrastructure-Documentation.git"
@@ -103,10 +103,10 @@ Put your original .env (with its vault key) back in that folder, then run this a
     fi
   fi
   port="$(env_value FROSTDOCS_PORT)"
-  port="${port:-8090}"
+  port="${port:-8890}"
 
   if [ "$running" != "true" ] && command -v ss >/dev/null && [ -n "$(ss -Hltn "sport = :$port")" ]; then
-    die "Port $port is already in use. Run this again with another one, e.g. FROSTDOCS_PORT=8091"
+    die "Port $port is already in use. Run this again with another one, e.g. FROSTDOCS_PORT=8891"
   fi
 
   # --- Start ----------------------------------------------------------------

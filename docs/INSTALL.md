@@ -9,7 +9,7 @@ Anything in `<angle brackets>` is a value you replace with your own.
 | A Linux server with Docker (Ubuntu or Debian recommended, 2 GB RAM, 5 GB free disk) | `docker compose version` prints v2 or newer |
 | git | `git --version` prints a version |
 | Root access, or a user in the `docker` group | `docker info` runs without an error |
-| Port 8090 free | `ss -tlnp \| grep 8090` prints nothing |
+| Port 8890 free | `ss -tlnp \| grep 8890` prints nothing |
 
 To install what's missing: `curl -fsSL https://get.docker.com | sh` for Docker, and `apt update && apt install -y git` for git.
 
@@ -19,7 +19,7 @@ To install what's missing: `curl -fsSL https://get.docker.com | sh` for Docker, 
 curl -fsSL https://raw.githubusercontent.com/rhinopctec/FrostDocs-IT-Infrastructure-Documentation/main/install.sh | bash
 ```
 
-If port 8090 is taken, end the command with `| FROSTDOCS_PORT=8091 bash`, and use that port below.
+If port 8890 is taken, end the command with `| FROSTDOCS_PORT=8891 bash`, and use that port below.
 
 FrostDocs is installed in `~/docker/frostdocs`. For root, that is `/root/docker/frostdocs`. Run every command below from that folder.
 
@@ -37,7 +37,7 @@ Save it in your password manager, and keep a second copy offline.
 
 Do this right away. Until you do, anyone who can reach the page can create it.
 
-1. Open `http://<server-ip>:8090`.
+1. Open `http://<server-ip>:8890`.
 2. Enter your name, email and a password of at least 10 characters.
 3. Create your own company as an organization with type **Internal**, then each client with type **Client**.
 
@@ -47,7 +47,7 @@ To also require a code from your phone at sign-in, go to **Account → Authentic
 
 ## Step 4: Publish through Cloudflare Zero Trust (optional)
 
-1. In the Zero Trust dashboard, add a public hostname to your tunnel: type `HTTP`, URL `<server-ip>:8090`.
+1. In the Zero Trust dashboard, add a public hostname to your tunnel: type `HTTP`, URL `<server-ip>:8890`.
 2. Add a self-hosted Access application for that hostname, and allow only your team's email addresses. Don't skip this.
 3. Set `FROSTDOCS_COOKIE_SECURE=true` in `.env`, then run `docker compose up -d`.
 
@@ -94,7 +94,7 @@ Include `/root/frostdocs-backups` in your offsite backup. These backups don't co
 | Problem | Fix |
 |---|---|
 | The container keeps restarting | Check the log. It is often a typo in `.env`, such as spaces around `=`. |
-| The page won't open from another PC | Allow the port in the server's firewall, e.g. `ufw allow 8090/tcp`. |
+| The page won't open from another PC | Allow the port in the server's firewall, e.g. `ufw allow 8890/tcp`. |
 | Sign-in returns to the sign-in page | `FROSTDOCS_COOKIE_SECURE=true` needs HTTPS. Use the HTTPS address, or set it to `false`. |
 | "Too many failed attempts" | Wait 15 minutes. |
 | Authenticator codes are always rejected | The server clock is probably wrong. Check it with `timedatectl`. |
