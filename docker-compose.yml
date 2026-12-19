@@ -1,0 +1,36 @@
+services:
+  frostdocs:
+    build: .
+    image: rhinopctec/frostdocs:1.1.0
+    container_name: frostdocs
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${FROSTDOCS_PORT:-8090}:8080"  # set FROSTDOCS_PORT in .env if 8090 is taken; remove if only reached via Cloudflare tunnel
+    volumes:
+      - frostdocs_data:/data # database + vault key + backups
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+
+volumes:
+  frostdocs_data:
+
+# --- Optional: PostgreSQL instead of SQLite (for many techs / heavy use) ---
+# 1. Uncomment the block below.
+# 2. In .env set: DATABASE_URL=postgresql+psycopg://frostdocs:CHANGE_ME@frostdocs-db:5432/frostdocs
+#
+#  frostdocs-db:
+#    image: postgres:16-alpine
+#    container_name: frostdocs-db
+#    restart: unless-stopped
+#    environment:
+#      POSTGRES_DB: frostdocs
+#      POSTGRES_USER: frostdocs
+#      POSTGRES_PASSWORD: CHANGE_ME
+#    volumes:
+#      - frostdocs_pg:/var/lib/postgresql/data
+#
+# and add `frostdocs_pg:` under volumes:

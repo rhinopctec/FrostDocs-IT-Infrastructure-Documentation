@@ -1,0 +1,41 @@
+name: Install test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install
+        run: bash install.sh
+
+      - name: Create the admin, store a password, and read it back
+        run: |
+          set -euo pipefail
+          api() { curl -fsS -b jar -c jar -H 'X-FrostDocs: 1' -H 'Content-Type: application/json' "$@"; }
+          base=http://localhost:8090
+          api "$base/health"
+          api "$base/" | grep -q 'FrostDocs IT Infrastructure Documentation'
+          api "$base/api/setup" -d '{"email":"ci@example.com","name":"CI","password":"ci-only-password"}'
+          org=$(api "$base/api/orgs" -d '{"name":"CI Org"}' | jq -er .id)
+          id=$(api "$base/api/passwords" -d "{\"org_id\":$org,\"name\":\"CI entry\",\"password\":\"round-trip\"}" | jq -er .id)
+          echo "$base/api/passwords/$id/reveal" > reveal-url
+
+      - name: Run the installer again and check the vault key still works
+        run: |
+          set -euo pipefail
+          before=$(sha256sum .env)
+          bash install.sh
+          [ "$before" = "$(sha256sum .env)" ]
+          url=$(cat reveal-url)
+          curl -fsS -X POST -b jar -H 'X-FrostDocs: 1' "$url" | jq -e '.password == "round-trip"'
