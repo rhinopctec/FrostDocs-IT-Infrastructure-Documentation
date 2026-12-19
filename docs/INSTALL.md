@@ -41,14 +41,16 @@ Do this right away. Until you do, anyone who can reach the page can create it.
 2. Enter your name, email and a password of at least 10 characters.
 3. Create your own company as an organization with type **Internal**, then each client with type **Client**.
 
-Add other technicians under **Administration → Users**. Editors can see passwords; viewers cannot.
+Add other technicians under **Administration → Users**. Editors can see passwords; viewers cannot. The **Client** role gives a customer read-only access to their own organization.
 
 To also require a code from your phone at sign-in, go to **Account → Authenticator app** and select **Set up authenticator**. Save the recovery codes it gives you.
+
+To sign in with Microsoft Entra ID or Keycloak, see [Single sign-on](../README.md#single-sign-on).
 
 ## Step 4: Publish through Cloudflare Zero Trust (optional)
 
 1. In the Zero Trust dashboard, add a public hostname to your tunnel: type `HTTP`, URL `<server-ip>:8890`.
-2. Add a self-hosted Access application for that hostname, and allow only your team's email addresses. Don't skip this.
+2. Add a self-hosted Access application for that hostname, and allow only your team's email addresses, plus any clients who use the portal. Don't skip this.
 3. Set `FROSTDOCS_COOKIE_SECURE=true` in `.env`, then run `docker compose up -d`.
 
 From then on, sign in through the HTTPS address. The plain `http://` address no longer keeps you signed in.
@@ -76,6 +78,8 @@ Include `/root/frostdocs-backups` in your offsite backup. These backups don't co
 2. Fill in `SNIPEIT_URL`, `SNIPEIT_TOKEN`, `TRMM_URL` and `TRMM_API_KEY` in `.env`.
 3. Run `docker compose up -d`.
 4. Go to **Administration → Integrations** and select **Sync now**.
+
+For Microsoft 365, Proxmox, UniFi, Wazuh and the other services, see [Integrations](../README.md#integrations).
 
 ## Everyday commands
 
