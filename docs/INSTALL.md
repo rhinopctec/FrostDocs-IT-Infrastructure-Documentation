@@ -79,7 +79,7 @@ Include `/root/frostdocs-backups` in your offsite backup. These backups don't co
 3. Run `docker compose up -d`.
 4. Go to **Administration → Integrations** and select **Sync now**.
 
-For Microsoft 365, Proxmox, UniFi, Wazuh and the other services, see [Integrations](../README.md#integrations).
+For Microsoft 365, Proxmox, UniFi, Wazuh and the other services, see the [Integrations Guide](INTEGRATIONS.md).
 
 ## Everyday commands
 
