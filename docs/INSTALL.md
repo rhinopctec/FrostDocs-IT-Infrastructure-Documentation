@@ -43,6 +43,8 @@ Do this right away. Until you do, anyone who can reach the page can create it.
 
 Add other technicians under **Administration → Users**. Editors can see passwords; viewers cannot.
 
+To also require a code from your phone at sign-in, go to **Account → Authenticator app** and select **Set up authenticator**. Save the recovery codes it gives you.
+
 ## Step 4: Publish through Cloudflare Zero Trust (optional)
 
 1. In the Zero Trust dashboard, add a public hostname to your tunnel: type `HTTP`, URL `<server-ip>:8090`.
@@ -95,6 +97,8 @@ Include `/root/frostdocs-backups` in your offsite backup. These backups don't co
 | The page won't open from another PC | Allow the port in the server's firewall, e.g. `ufw allow 8090/tcp`. |
 | Sign-in returns to the sign-in page | `FROSTDOCS_COOKIE_SECURE=true` needs HTTPS. Use the HTTPS address, or set it to `false`. |
 | "Too many failed attempts" | Wait 15 minutes. |
+| Authenticator codes are always rejected | The server clock is probably wrong. Check it with `timedatectl`. |
+| Lost phone and recovery codes | Ask an admin to reset it under Administration → Users. If you are the only admin, run `docker compose exec frostdocs python -m app.reset_authenticator <your-email>`. |
 | Passwords show "cannot decrypt" | The vault key changed. Put the original back in `.env`, then run `docker compose up -d`. |
 | Sync reports HTTP 401 or 403 | The API key is wrong or lacks permission. Create a new one. |
 | Sync reports a certificate error | For a self-signed certificate, set `SNIPEIT_VERIFY_TLS=false` or `TRMM_VERIFY_TLS=false`. |
