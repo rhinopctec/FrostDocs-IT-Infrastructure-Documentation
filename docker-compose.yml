@@ -1,7 +1,7 @@
 services:
   frostdocs:
     build: .
-    image: rhinopctec/frostdocs:1.4.0
+    image: rhinopctec/frostdocs:1.5.0
     container_name: frostdocs
     restart: unless-stopped
     env_file: .env
