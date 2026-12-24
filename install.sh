@@ -7,7 +7,9 @@
 # Optional settings:
 #   FROSTDOCS_DIR    install folder (default: ~/docker/frostdocs)
 #   FROSTDOCS_PORT   port to browse to (default: 8890)
+#   FROSTDOCS_LANGUAGE   en or es, for a new install (default: en)
 #   e.g.  curl -fsSL <url> | FROSTDOCS_PORT=8891 bash
+#   Para instalar en español:  curl -fsSL <url> | FROSTDOCS_LANGUAGE=es bash
 set -euo pipefail
 
 REPO_URL="https://github.com/rhinopctec/FrostDocs-IT-Infrastructure-Documentation.git"
@@ -20,7 +22,7 @@ die()  { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 env_value() { sed -n "s/^$1=//p" .env | tail -n 1 | tr -d '\r'; }
 
 main() {
-  local dir="${FROSTDOCS_DIR:-$HOME/docker/frostdocs}" port="${FROSTDOCS_PORT:-}"
+  local dir="${FROSTDOCS_DIR:-$HOME/docker/frostdocs}" port="${FROSTDOCS_PORT:-}" lang="${FROSTDOCS_LANGUAGE:-}"
   local running="" owner="" host_ip="" healthy="" self=""
 
   # --- Checks -------------------------------------------------------------
@@ -32,6 +34,7 @@ main() {
   if [ -n "$port" ]; then
     [[ "$port" =~ ^[1-9][0-9]{0,4}$ ]] && [ "$port" -le 65535 ] || die "FROSTDOCS_PORT must be a number from 1 to 65535."
   fi
+  case "$lang" in ""|en|es) ;; *) die "FROSTDOCS_LANGUAGE must be en or es." ;; esac
 
   # Run from inside a copy of the project: install that copy
   self="${BASH_SOURCE[0]:-}"
@@ -100,6 +103,13 @@ Put your original .env (with its vault key) back in that folder, then run this a
       sed -i "s/^FROSTDOCS_PORT=.*/FROSTDOCS_PORT=$port/" .env
     else
       printf '\nFROSTDOCS_PORT=%s\n' "$port" >> .env
+    fi
+  fi
+  if [ -n "$lang" ]; then
+    if grep -q '^FROSTDOCS_LANGUAGE=' .env; then
+      sed -i "s/^FROSTDOCS_LANGUAGE=.*/FROSTDOCS_LANGUAGE=$lang/" .env
+    else
+      printf '\nFROSTDOCS_LANGUAGE=%s\n' "$lang" >> .env
     fi
   fi
   port="$(env_value FROSTDOCS_PORT)"
