@@ -1,5 +1,7 @@
 # FrostDocs Integrations Guide
 
+[Español](INTEGRACIONES.md)
+
 How to connect each service, step by step. FrostDocs only reads from these services and never changes them.
 
 Menu names come from each vendor's documentation and can differ slightly between versions.
